@@ -4,7 +4,7 @@
 
 [output."China Star Optoelectronics Technology Co., Ltd MNF307QS3-1 Unknown"]
 mode = "1920x1200@60"                        # WIDTHxHEIGHT or WIDTHxHEIGHT@HZ
-position = [0, 1080]
+position = [320, 1080]
 scale = 1.0                                  # Logical size is mode size divided by scale
 transform = "normal"                          # normal, 90, 180, 270, or a flipped variant
 vrr = "fullscreen"                            # disabled, always, or fullscreen
