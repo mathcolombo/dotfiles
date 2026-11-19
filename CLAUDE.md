@@ -1,0 +1,66 @@
+# Dotfiles — contexto para o Claude Code
+
+Repositório-fonte do **Chezmoi** (`~/.local/share/chezmoi`), público em github.com/mathcolombo/dotfiles.
+Responda sempre em português do Brasil.
+
+## Ambiente
+- Notebook com **CachyOS** (Arch, rolling), para estudo, código e trabalho. Pacotes via `pacman` + `paru` (AUR).
+- **Base da instalação:** CachyOS instalado sempre com **KDE Plasma**; o **Umbriel** vai por cima. O Plasma continua instalado e precisa seguir funcionando, mas **nenhuma configuração dele é versionada**.
+- Uso diário: **Umbriel** (compositor Wayland, AUR `umbriel-git`) + **Noctalia v5** (shell). Os dois mudam rápido: antes de afirmar caminhos, opções ou sintaxe, consulte docs.noctalia.dev.
+- Terminal: **kitty + zsh**. Também **fastfetch**.
+- A aparência dos apps vem do **Noctalia** (templates nativos, da comunidade e próprios, mais os temas do KDE sincronizados com ele). A maioria dos apps não precisa de configuração versionada.
+
+## Princípios
+
+### 1. Versionar a fonte, nunca o resultado
+- **Entram:** `~/.config/noctalia/*.toml`, templates próprios do Noctalia, configuração do Umbriel, kitty.conf, `.zshrc`, fastfetch, wallpapers, overrides de Flatpak.
+- **Ficam fora:** arquivos gerados pelo Noctalia (temas de apps e do compositor), `~/.local/state/noctalia/state.toml`, cache de templates da comunidade, tudo do Plasma.
+
+### 2. Noctalia: link simbólico para as mudanças da interface
+- A interface grava em `~/.local/state/noctalia/settings.toml`. Esse arquivo é um **link simbólico** para dentro deste repositório (ex.: `noctalia-gui/settings.toml`); o Noctalia grava através do link.
+
+### 3. Pacotes
+- Fonte da verdade: `.chezmoidata/packages.yaml`, com as listas `repo`, `aur` e `flatpak`.
+- Só o que eu escolhi instalar, nada que a instalação do CachyOS com KDE já traz.
+- Scripts `run_onchange_` instalam: `paru -S --needed` (repo e AUR) e `flatpak install --user flathub` (Flatpak).
+- Alias `pkg-diff`: compara `pacman -Qqe` e `flatpak list --user --app` com a lista.
+- A lista inicial sai do que está instalado hoje: você classifica cada app e eu reviso.
+
+### 4. Quando usar Flatpak
+- **Preferir Flatpak** (`--user`, Flathub) quando o app está no Flathub, de preferência verificado, sem problemas de integração ou de desempenho. Ex.: Bitwarden (já uso assim, sem problemas), Ente, Discord, Obsidian.
+- **Sempre nativo:** Umbriel, Noctalia, kitty, zsh, ferramentas de linha de comando, apps do KDE (Dolphin, Gwenview, Monitor do Sistema etc.) e VS Code.
+- Na dúvida, aponte os problemas conhecidos do Flatpak do app e pergunte antes de decidir.
+- Manter declarados aqui os `flatpak override --user` necessários (ex.: leitura de `~/.config/gtk-3.0` e `gtk-4.0`) para o tema do Noctalia chegar aos apps no sandbox.
+
+### 5. Apps com tratamento especial
+- **VS Code:** usa Settings Sync (settings, keybindings e extensões). O Chezmoi só garante o pacote instalado.
+- **Obsidian:** a configuração fica dentro de cada vault, fora do Chezmoi.
+
+### 6. Objetivo final
+- Numa instalação nova do CachyOS com KDE, `chezmoi init --apply mathcolombo/dotfiles` instala os pacotes, coloca as configurações no lugar, e o Noctalia regenera os temas sozinho.
+
+## Segurança (o repositório é público)
+- Nunca versionar segredos, tokens, chaves ou dados pessoais sensíveis.
+- Antes de cada commit, revisar o diff, com atenção ao `settings.toml` do Noctalia (localização, contas etc.). Se aparecer algo sensível: tirar o dado do arquivo, usar template do Chezmoi ou criptografar com `age`.
+
+## Arquivos deste repositório que não vão para a home
+- `CLAUDE.md` e `README.md` estão no `.chezmoiignore`. Qualquer outro arquivo de apoio ao repositório (docs, scripts de manutenção) também precisa entrar lá.
+
+## Estado atual e pendências
+- Hoje o repo versiona: wallpapers (`Pictures/Wallpapers`, `Pictures/Profiles`), Umbriel (`dot_config/umbriel/`, dividido em `src/*.toml`) e fastfetch.
+- A paleta gerada `~/.config/umbriel/noctalia.toml` (incluída pelo `config.toml` via `[include.optional]`) está no `.chezmoiignore`.
+- A configuração do Umbriel também é editada direto na home (pela interface ou à mão). Antes de `chezmoi apply`, conferir o `chezmoi diff` e, se a home estiver à frente, usar `chezmoi re-add`.
+- `outputs.toml` é reescrito pelo plugin `umbriel-displays` do Noctalia, mas **fica versionado por decisão minha** (guarda a configuração dos monitores). Exceção ao princípio 1: quando divergir, `chezmoi re-add`. Tem permissão 600 na home, por isso na fonte é `private_outputs.toml`.
+- Ainda não existem: `.chezmoidata/packages.yaml`, scripts `run_onchange_`, configs do Noctalia, kitty e zsh, e o link simbólico do `settings.toml`.
+
+## Planos futuros (não implementar sem eu pedir)
+- Talvez migrar o PC de jogos para CachyOS, só com KDE (sem Umbriel/Noctalia). Se eu usar o Chezmoi nele, a ideia é um perfil enxuto neste mesmo repo (pacotes de jogos + shell/terminal), separado por `.chezmoi.hostname`. Até lá, não adicionar lógica por máquina, mas evitar decisões que impeçam isso.
+- Migração para Fedora: fora de escopo.
+
+## Como trabalhar comigo
+- Antes de propor mudanças, veja os arquivos e a saída dos comandos relevantes (`chezmoi managed`, `chezmoi status`, `chezmoi diff`, `ls`, conteúdo das configs). Não presuma a estrutura.
+- Explique o que cada comando faz. Sempre `chezmoi diff` antes de `chezmoi apply`, e backup quando algo for sobrescrito.
+- Mudanças pequenas e incrementais, com commits no padrão já usado (`feat: ...`). Não faça commit nem push sem eu pedir.
+- Quando algo pedir uma decisão minha, apresente as opções com prós e contras, de forma curta, e pergunte antes de seguir.
+- Quando uma decisão nova for tomada, atualize este arquivo.
+- Ao concluir um item, marque-o no roadmap do `README.md` e remova o "(planejado)" da estrutura.
