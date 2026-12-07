@@ -3,6 +3,7 @@
 # values in an including file override every include.
 
 [output."China Star Optoelectronics Technology Co., Ltd MNF307QS3-1 Unknown"]
+enabled = true
 mode = "1920x1200@60"                        # WIDTHxHEIGHT or WIDTHxHEIGHT@HZ
 position = [320, 1080]
 scale = 1.0                                  # Logical size is mode size divided by scale
