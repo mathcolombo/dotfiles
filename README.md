@@ -47,6 +47,7 @@ O `chezmoi init` clona este repositório e o `--apply` coloca as configurações
 ├── run_onchange_*.sh.tmpl     # instalação de pacotes e overrides      (planejado)
 ├── dot_config/
 │   ├── umbriel/               # config.toml + src/*.toml
+│   ├── mise/                  # versões globais das stacks (config.toml)
 │   ├── kitty/                 #                                        (planejado)
 │   └── fastfetch/
 ├── dot_local/state/noctalia/  # link simbólico settings.toml → noctalia-gui/
