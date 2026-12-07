@@ -1,0 +1,8 @@
+# Versões globais das stacks (mise). Projetos podem fixar outras no próprio mise.toml.
+# Python fica com o do sistema: cada projeto declara o seu.
+
+[tools]
+dotnet = "10"
+java = "temurin-21"
+node = "24"
+"npm:@angular/cli" = "22"
