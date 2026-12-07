@@ -15,6 +15,9 @@ packages:
     - gpu-screen-recorder         # plugin noctalia/screen_recorder
     - speedtest-cli               # plugin nilsonlinux/speedtest-meter
 
+    # Shell
+    - starship                    # prompt do zsh (~/.config/starship.toml)
+
     # Aparência
     - inter-font
     - ttf-jetbrains-mono-nerd

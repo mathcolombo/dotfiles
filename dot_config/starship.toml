@@ -1,0 +1,75 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Cores com os nomes ANSI (blue, green, bright-black...): o kitty recebe essa
+# paleta do Noctalia, então o prompt acompanha o tema sem template próprio.
+
+add_newline = true
+
+format = """
+[╭─](bright-black)$os$directory$git_branch$git_state$git_status\
+$fill\
+$cmd_duration$dotnet$java$nodejs$python$time
+[╰─](bright-black)$character"""
+
+[fill]
+symbol = ' '
+
+[os]
+disabled = false
+style = 'bold blue'
+format = '[$symbol]($style) '
+
+[os.symbols]
+Arch = ' '
+CachyOS = ' '
+
+[directory]
+style = 'bold cyan'
+truncation_length = 4
+truncate_to_repo = true
+read_only = ' 󰌾'
+
+[git_branch]
+symbol = ' '
+style = 'bold magenta'
+format = '[$symbol$branch]($style) '
+
+[git_status]
+style = 'red'
+format = '([$all_status$ahead_behind]($style) )'
+
+[cmd_duration]
+min_time = 3000
+style = 'yellow'
+format = '[ $duration]($style) '
+
+[dotnet]
+symbol = ' '
+style = 'blue'
+format = '[$symbol$version]($style) '
+
+[java]
+symbol = ' '
+style = 'red'
+format = '[$symbol$version]($style) '
+
+[nodejs]
+symbol = ' '
+style = 'green'
+format = '[$symbol$version]($style) '
+
+[python]
+symbol = ' '
+style = 'yellow'
+format = '[$symbol$version( \($virtualenv\))]($style) '
+
+[time]
+disabled = false
+time_format = '%H:%M:%S'
+style = 'bright-black'
+format = '[ $time]($style)'
+
+[character]
+success_symbol = '[❯](bold green)'
+error_symbol = '[❯](bold red)'
+vimcmd_symbol = '[❮](bold green)'
