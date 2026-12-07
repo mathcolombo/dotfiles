@@ -47,9 +47,11 @@ O `chezmoi init` clona este repositório e o `--apply` coloca as configurações
 ├── run_onchange_*.sh.tmpl     # instalação de pacotes e overrides      (planejado)
 ├── dot_config/
 │   ├── umbriel/               # config.toml + src/*.toml
-│   ├── noctalia/              # configuração e templates               (planejado)
 │   ├── kitty/                 #                                        (planejado)
 │   └── fastfetch/
+├── dot_local/state/noctalia/  # link simbólico settings.toml → noctalia-gui/
+├── noctalia-gui/
+│   └── settings.toml          # o que a interface do Noctalia grava
 ├── dot_zshrc                  #                                        (planejado)
 └── Pictures/
     ├── Wallpapers/
@@ -71,7 +73,7 @@ Para conferir se a lista de pacotes está atualizada, use `pkg-diff` (planejado)
 ## Roadmap
 
 - [x] Remover do repositório a paleta gerada pelo Noctalia (`dot_config/umbriel/noctalia.toml`)
-- [ ] Versionar a configuração do Noctalia, com link simbólico para o `settings.toml`
+- [x] Versionar a configuração do Noctalia, com link simbólico para o `settings.toml`
 - [ ] Criar o `packages.yaml` a partir dos pacotes instalados hoje
 - [ ] Scripts `run_onchange_` para pacotes (paru + flatpak) e overrides de tema dos Flatpaks
 - [ ] Versionar kitty e zsh

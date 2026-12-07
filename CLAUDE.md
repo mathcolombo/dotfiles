@@ -47,11 +47,13 @@ Responda sempre em português do Brasil.
 - `CLAUDE.md` e `README.md` estão no `.chezmoiignore`. Qualquer outro arquivo de apoio ao repositório (docs, scripts de manutenção) também precisa entrar lá.
 
 ## Estado atual e pendências
-- Hoje o repo versiona: wallpapers (`Pictures/Wallpapers`, `Pictures/Profiles`), Umbriel (`dot_config/umbriel/`, dividido em `src/*.toml`) e fastfetch.
+- Hoje o repo versiona: wallpapers (`Pictures/Wallpapers`, `Pictures/Profiles`), Umbriel (`dot_config/umbriel/`, dividido em `src/*.toml`), fastfetch e o `settings.toml` do Noctalia (`noctalia-gui/`).
 - A paleta gerada `~/.config/umbriel/noctalia.toml` (incluída pelo `config.toml` via `[include.optional]`) está no `.chezmoiignore`.
 - A configuração do Umbriel também é editada direto na home (pela interface ou à mão). Antes de `chezmoi apply`, conferir o `chezmoi diff` e, se a home estiver à frente, usar `chezmoi re-add`.
 - `outputs.toml` é reescrito pelo plugin `umbriel-displays` do Noctalia, mas **fica versionado por decisão minha** (guarda a configuração dos monitores). Exceção ao princípio 1: quando divergir, `chezmoi re-add`. Tem permissão 600 na home, por isso na fonte é `private_outputs.toml`.
-- Ainda não existem: `.chezmoidata/packages.yaml`, scripts `run_onchange_`, configs do Noctalia, kitty e zsh, e o link simbólico do `settings.toml`.
+- **Noctalia:** `~/.local/state/noctalia/settings.toml` é um link simbólico para `noctalia-gui/settings.toml`, declarado em `dot_local/private_state/private_noctalia/symlink_settings.toml.tmpl` (`private_` porque essas pastas são 700 na home). `noctalia-gui/` está no `.chezmoiignore`. Toda a config do Noctalia está nesse arquivo; `~/.config/noctalia/` só tem o `secrets.toml`.
+- **Segredos de plugins do Noctalia:** ficam em `~/.config/noctalia/secrets.toml` (600, no `.chezmoiignore`, só local). Hoje: `client_secret` do plugin AniList. O manifesto desse plugin não marca o campo como secreto, então `noctalia config export --credentials omit` não o esconde. Se a interface regravar um segredo no `settings.toml`, mover de volta antes do commit. Numa máquina nova, recriar o `secrets.toml` à mão.
+- Ainda não existem: `.chezmoidata/packages.yaml`, scripts `run_onchange_`, kitty e zsh.
 
 ## Planos futuros (não implementar sem eu pedir)
 - Talvez migrar o PC de jogos para CachyOS, só com KDE (sem Umbriel/Noctalia). Se eu usar o Chezmoi nele, a ideia é um perfil enxuto neste mesmo repo (pacotes de jogos + shell/terminal), separado por `.chezmoi.hostname`. Até lá, não adicionar lógica por máquina, mas evitar decisões que impeçam isso.
