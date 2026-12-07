@@ -34,7 +34,7 @@ O `chezmoi init` clona este repositório e o `--apply` coloca as configurações
 1. **Versionar a fonte, nunca o resultado.** Entram configurações escritas à mão e templates. Arquivos gerados (como as paletas que o Noctalia cria para cada app) ficam de fora e são recriados na máquina.
 2. **Noctalia com link simbólico.** As mudanças feitas pela interface do Noctalia (`~/.local/state/noctalia/settings.toml`) gravam direto num arquivo deste repositório.
 3. **Pacotes declarados.** Tudo que eu escolhi instalar fica listado em `.chezmoidata/packages.yaml`, dividido em `repo`, `aur` e `flatpak`. O que já vem com o CachyOS não entra.
-4. **Flatpak quando faz sentido.** Apps de uso geral (Bitwarden, Discord, Obsidian…) vêm do Flathub em modo `--user`. Ficam nativos o compositor, o shell, o terminal, as ferramentas de linha de comando, os apps do KDE e o VS Code.
+4. **Nativo primeiro.** A ordem é repositório oficial, depois AUR, e só então Flatpak (Flathub, modo `--user`), para apps sem versão nativa. Assim os temas do Noctalia e as integrações do sistema chegam aos apps.
 5. **Nada sensível.** Este repositório é público: sem tokens, chaves ou dados pessoais.
 
 ## Estrutura
@@ -42,7 +42,7 @@ O `chezmoi init` clona este repositório e o `--apply` coloca as configurações
 ```
 .
 ├── .chezmoidata/
-│   └── packages.yaml          # pacotes: repo, aur, flatpak            (planejado)
+│   └── packages.yaml          # pacotes: repo, aur, flatpak
 ├── .chezmoiignore             # o que não vai para a home
 ├── run_onchange_*.sh.tmpl     # instalação de pacotes e overrides      (planejado)
 ├── dot_config/
@@ -74,7 +74,8 @@ Para conferir se a lista de pacotes está atualizada, use `pkg-diff` (planejado)
 
 - [x] Remover do repositório a paleta gerada pelo Noctalia (`dot_config/umbriel/noctalia.toml`)
 - [x] Versionar a configuração do Noctalia, com link simbólico para o `settings.toml`
-- [ ] Criar o `packages.yaml` a partir dos pacotes instalados hoje
+- [x] Criar o `packages.yaml` a partir dos pacotes instalados hoje
 - [ ] Scripts `run_onchange_` para pacotes (paru + flatpak) e overrides de tema dos Flatpaks
 - [ ] Versionar kitty e zsh
+- [ ] Configurar o mise (config global das stacks e ativação no zsh)
 - [ ] Alias `pkg-diff`

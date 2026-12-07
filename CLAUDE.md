@@ -26,11 +26,11 @@ Responda sempre em português do Brasil.
 - Alias `pkg-diff`: compara `pacman -Qqe` e `flatpak list --user --app` com a lista.
 - A lista inicial sai do que está instalado hoje: você classifica cada app e eu reviso.
 
-### 4. Quando usar Flatpak
-- **Preferir Flatpak** (`--user`, Flathub) quando o app está no Flathub, de preferência verificado, sem problemas de integração ou de desempenho. Ex.: Bitwarden (já uso assim, sem problemas), Ente, Discord, Obsidian.
-- **Sempre nativo:** Umbriel, Noctalia, kitty, zsh, ferramentas de linha de comando, apps do KDE (Dolphin, Gwenview, Monitor do Sistema etc.) e VS Code.
-- Na dúvida, aponte os problemas conhecidos do Flatpak do app e pergunte antes de decidir.
-- Manter declarados aqui os `flatpak override --user` necessários (ex.: leitura de `~/.config/gtk-3.0` e `gtk-4.0`) para o tema do Noctalia chegar aos apps no sandbox.
+### 4. Nativo primeiro, Flatpak por último
+- **Ordem de preferência:** repositório oficial (`pacman`) > AUR > Flatpak (`--user`, Flathub). Flatpak só quando o app não tem versão nativa nem no AUR (pacote mantido, sem ser `-git` órfão).
+- Motivo: os templates do Noctalia gravam nos caminhos das versões nativas, e o sandbox atrapalha integrações (temas, native messaging, chaveiro).
+- Não deixar de usar a versão nativa por causa de template. Se um app só existe em Flatpak, tudo bem o tema não chegar nele.
+- Manter declarados aqui os `flatpak override --user` necessários para os poucos Flatpaks que restarem.
 
 ### 5. Apps com tratamento especial
 - **VS Code:** usa Settings Sync (settings, keybindings e extensões). O Chezmoi só garante o pacote instalado.
@@ -53,7 +53,9 @@ Responda sempre em português do Brasil.
 - `outputs.toml` é reescrito pelo plugin `umbriel-displays` do Noctalia, mas **fica versionado por decisão minha** (guarda a configuração dos monitores). Exceção ao princípio 1: quando divergir, `chezmoi re-add`. Tem permissão 600 na home, por isso na fonte é `private_outputs.toml`.
 - **Noctalia:** `~/.local/state/noctalia/settings.toml` é um link simbólico para `noctalia-gui/settings.toml`, declarado em `dot_local/private_state/private_noctalia/symlink_settings.toml.tmpl` (`private_` porque essas pastas são 700 na home). `noctalia-gui/` está no `.chezmoiignore`. Toda a config do Noctalia está nesse arquivo; `~/.config/noctalia/` só tem o `secrets.toml`.
 - **Segredos de plugins do Noctalia:** ficam em `~/.config/noctalia/secrets.toml` (600, no `.chezmoiignore`, só local). Hoje: `client_secret` do plugin AniList. O manifesto desse plugin não marca o campo como secreto, então `noctalia config export --credentials omit` não o esconde. Se a interface regravar um segredo no `settings.toml`, mover de volta antes do commit. Numa máquina nova, recriar o `secrets.toml` à mão.
-- Ainda não existem: `.chezmoidata/packages.yaml`, scripts `run_onchange_`, kitty e zsh.
+- `.chezmoidata/packages.yaml`: lista só o que eu escolhi: pacotes que já são dependência de outro da lista não entram (o pacman os instala). A base do CachyOS foi definida pelo `/var/log/pacman.log`: tudo o que o instalador colocou até o fim da instalação fica fora da lista. Pacotes de jogos (`cachyos-gaming-*`) não entram: o notebook é só para trabalho e desenvolvimento.
+- **Versões das stacks (dotnet, java, node, python etc.) são do mise**, não do pacman. O pacman só instala o `mise`; a config global do mise (`~/.config/mise/config.toml`) deve ser versionada.
+- Ainda não existem: scripts `run_onchange_`, kitty e zsh.
 
 ## Planos futuros (não implementar sem eu pedir)
 - Talvez migrar o PC de jogos para CachyOS, só com KDE (sem Umbriel/Noctalia). Se eu usar o Chezmoi nele, a ideia é um perfil enxuto neste mesmo repo (pacotes de jogos + shell/terminal), separado por `.chezmoi.hostname`. Até lá, não adicionar lógica por máquina, mas evitar decisões que impeçam isso.
