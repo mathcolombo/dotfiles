@@ -1,7 +1,8 @@
 # Pacotes que eu escolhi instalar, além do que a instalação do CachyOS com KDE já traz.
 # Ordem de preferência: repositório oficial > AUR > Flatpak (só sem versão nativa).
 # Instalados pelos scripts run_onchange_ (paru -S --needed / flatpak install --user flathub).
-# Só o que eu escolhi: dependências ficam a cargo do pacman. SDKs e runtimes de linguagem vêm do mise.
+# Dependências ficam a cargo do pacman, exceto as que eu uso por conta própria (ex.: flatpak).
+# SDKs e runtimes de linguagem vêm do mise.
 
 packages:
   repo:
@@ -23,7 +24,7 @@ packages:
     - paru
     - chezmoi
     - github-cli
-    - flatseal                    # traz o flatpak como dependência
+    - flatpak                     # gerenciado pelo instalador nativo do CachyOS
     - fuse2                       # AppImages
 
     # Desenvolvimento (versões das stacks: mise, não pacman)
