@@ -3,3 +3,10 @@ README.md
 
 # Gerado pelo Noctalia (paleta do Umbriel)
 .config/umbriel/noctalia.toml
+
+# Alvo do link simbólico ~/.local/state/noctalia/settings.toml (não é copiado para a home)
+noctalia-gui
+noctalia-gui/**
+
+# Credenciais de plugins do Noctalia, só locais
+.config/noctalia/secrets.toml
