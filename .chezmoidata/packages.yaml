@@ -1,0 +1,60 @@
+# Pacotes que eu escolhi instalar, além do que a instalação do CachyOS com KDE já traz.
+# Ordem de preferência: repositório oficial > AUR > Flatpak (só sem versão nativa).
+# Instalados pelos scripts run_onchange_ (paru -S --needed / flatpak install --user flathub).
+# Só o que eu escolhi: dependências ficam a cargo do pacman. SDKs e runtimes de linguagem vêm do mise.
+
+packages:
+  repo:
+    # Desktop: Umbriel + Noctalia
+    - noctalia
+    - xwayland-satellite          # Xwayland do Umbriel (general.toml: xwayland = true)
+    - archlinux-xdg-menu          # menu "Abrir com" do Dolphin fora do Plasma
+    - gnome-keyring               # Secret Service (Ente, VS Code, gh, git)
+    - udiskie                     # plugin aristides/udiskie
+    - gpu-screen-recorder         # plugin noctalia/screen_recorder
+    - speedtest-cli               # plugin nilsonlinux/speedtest-meter
+
+    # Aparência
+    - inter-font
+    - ttf-jetbrains-mono-nerd
+    - papirus-icon-theme
+
+    # Ferramentas
+    - paru
+    - chezmoi
+    - github-cli
+    - flatseal                    # traz o flatpak como dependência
+    - fuse2                       # AppImages
+
+    # Desenvolvimento (versões das stacks: mise, não pacman)
+    - mise
+    - intellij-idea-oss
+    - podman-desktop
+    - podman-docker
+    - eksctl
+    - dbeaver
+    - gnome-boxes                 # VMs do dia a dia
+    - virtualbox                  # VMs com configuração mais complexa
+
+    # Apps
+    - claude-desktop
+    - zen-browser-bin
+    - bitwarden
+    - obsidian
+    - telegram-desktop
+    - qbittorrent
+    - vlc
+
+  aur:
+    - umbriel-git
+    - visual-studio-code-bin
+    - rider
+    - vesktop
+    - sonora-bin
+    - zapzap
+    - ente-auth-bin
+    - appflowy-bin
+    - whitesur-icon-theme
+    - otf-san-francisco-mono
+
+  flatpak: []
