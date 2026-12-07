@@ -11,7 +11,7 @@ O objetivo é simples: numa instalação nova, um único comando deixa o sistema
 | Distribuição | [CachyOS](https://cachyos.org/) (instalado com KDE Plasma) |
 | Compositor | [Umbriel](https://docs.noctalia.dev/umbriel/) |
 | Shell / barra | [Noctalia](https://docs.noctalia.dev/) v5 |
-| Terminal | kitty + zsh |
+| Terminal | kitty + zsh + starship |
 | Extras | fastfetch |
 
 O KDE Plasma fica instalado como sessão alternativa, mas nenhuma configuração dele é versionada aqui.
@@ -48,12 +48,14 @@ O `chezmoi init` clona este repositório e o `--apply` coloca as configurações
 ├── dot_config/
 │   ├── umbriel/               # config.toml + src/*.toml
 │   ├── mise/                  # versões globais das stacks (config.toml)
-│   ├── kitty/                 #                                        (planejado)
-│   └── fastfetch/
+│   ├── kitty/                 # kitty.conf (o tema vem do Noctalia)
+│   ├── fastfetch/             # config.jsonc (+ logo.png opcional)
+│   └── starship.toml          # prompt do zsh
 ├── dot_local/state/noctalia/  # link simbólico settings.toml → noctalia-gui/
 ├── noctalia-gui/
 │   └── settings.toml          # o que a interface do Noctalia grava
-├── dot_zshrc                  #                                        (planejado)
+├── dot_zshrc                  # zsh com oh-my-zsh do sistema + starship + mise
+├── dot_zprofile               # shims do mise para apps fora do terminal
 └── Pictures/
     ├── Wallpapers/
     └── Profiles/
@@ -77,6 +79,6 @@ Para conferir se a lista de pacotes está atualizada, use `pkg-diff` (planejado)
 - [x] Versionar a configuração do Noctalia, com link simbólico para o `settings.toml`
 - [x] Criar o `packages.yaml` a partir dos pacotes instalados hoje
 - [ ] Scripts `run_onchange_` para pacotes (paru + flatpak) e overrides de tema dos Flatpaks
-- [ ] Versionar kitty e zsh
-- [ ] Configurar o mise (config global das stacks e ativação no zsh)
+- [x] Versionar kitty e zsh
+- [x] Configurar o mise (config global das stacks e ativação no zsh)
 - [ ] Alias `pkg-diff`
