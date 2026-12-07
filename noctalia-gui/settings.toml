@@ -887,20 +887,19 @@ wallpaper_scheme = "m3-content"
     community_ids = [
         "claude-code",
         "sonora",
-        "pywalfox",
         "zen-browser",
         "discord",
         "telegram",
+        "zapfast",
         "gimp",
         "inkscape",
-        "libreoffice",
         "obsidian",
         "vscode",
         "heroiclauncher",
-        "steam",
         "fastfetch",
         "snappy-switcher",
-        "whitesur-icons"
+        "whitesur-icons",
+        "starship"
     ]
 
 [wallpaper]
