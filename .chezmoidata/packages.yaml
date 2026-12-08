@@ -8,6 +8,7 @@ packages:
   repo:
     # Desktop: Umbriel + Noctalia
     - noctalia
+    - luciole                     # gerenciador de arquivos do Noctalia (no KDE segue o Dolphin)
     - xwayland-satellite          # Xwayland do Umbriel (general.toml: xwayland = true)
     - archlinux-xdg-menu          # menu "Abrir com" do Dolphin fora do Plasma
     - gnome-keyring               # Secret Service (Ente, VS Code, gh, git)

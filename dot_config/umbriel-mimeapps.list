@@ -1,0 +1,5 @@
+# Padrões só da sessão Umbriel (XDG_CURRENT_DESKTOP=umbriel): esse arquivo tem
+# prioridade sobre o mimeapps.list. Na sessão KDE, o Dolphin continua padrão
+# pelo /usr/share/applications/kde-mimeapps.list do sistema.
+[Default Applications]
+inode/directory=dev.noctalia.luciole.desktop

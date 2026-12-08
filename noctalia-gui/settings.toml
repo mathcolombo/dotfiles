@@ -335,7 +335,7 @@ magnification_scale = 1.2000000029802322
 main_axis_padding = 10
 margin_edge = 5
 pinned = [
-    "org.kde.dolphin",
+    "dev.noctalia.luciole",
     "zen",
     "com.anthropic.Claude",
     "com.rtosta.zapzap",
@@ -878,12 +878,12 @@ umbriel_overview_type_to_launch_enabled = true
 [theme]
 builtin = "Ayu"
 community_palette = "Cyberpunk"
-mode = "auto"
+mode = "dark"
 source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "qt", "umbriel" ]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "luciole", "qt", "umbriel" ]
     community_ids = [
         "claude-code",
         "sonora",

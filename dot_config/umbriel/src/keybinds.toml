@@ -129,7 +129,7 @@
 # "Escape" = "submap:reset"
 
 # Apps
-"Mod+E" = "spawn dolphin"
+"Mod+E" = "spawn luciole"
 "Mod+Shift+C" = "spawn code"
 "Mod+Shift+B" = "spawn zen-browser"
 "Mod+Shift+N" = "spawn obsidian"

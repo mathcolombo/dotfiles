@@ -48,6 +48,7 @@ O `chezmoi init` clona este repositório e o `--apply` coloca as configurações
 ├── run_onchange_after_20-mise-install.sh.tmpl       # mise install
 ├── dot_config/
 │   ├── umbriel/               # config.toml + src/*.toml
+│   ├── umbriel-mimeapps.list  # apps padrão só no Umbriel (pastas → luciole)
 │   ├── mise/                  # versões globais das stacks (config.toml)
 │   ├── kitty/                 # kitty.conf (o tema vem do Noctalia)
 │   ├── fastfetch/             # config.jsonc + logo.jpg
