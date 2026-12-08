@@ -44,7 +44,8 @@ O `chezmoi init` clona este repositório e o `--apply` coloca as configurações
 ├── .chezmoidata/
 │   └── packages.yaml          # pacotes: repo, aur, flatpak
 ├── .chezmoiignore             # o que não vai para a home
-├── run_onchange_*.sh.tmpl     # instalação de pacotes e overrides      (planejado)
+├── run_onchange_before_10-install-packages.sh.tmpl  # pacman + paru + flatpak
+├── run_onchange_after_20-mise-install.sh.tmpl       # mise install
 ├── dot_config/
 │   ├── umbriel/               # config.toml + src/*.toml
 │   ├── mise/                  # versões globais das stacks (config.toml)
@@ -78,7 +79,8 @@ Para conferir se a lista de pacotes está atualizada, use `pkg-diff` (planejado)
 - [x] Remover do repositório a paleta gerada pelo Noctalia (`dot_config/umbriel/noctalia.toml`)
 - [x] Versionar a configuração do Noctalia, com link simbólico para o `settings.toml`
 - [x] Criar o `packages.yaml` a partir dos pacotes instalados hoje
-- [ ] Scripts `run_onchange_` para pacotes (paru + flatpak) e overrides de tema dos Flatpaks
+- [x] Scripts `run_onchange_` para pacotes (pacman + paru + flatpak) e `mise install`
 - [x] Versionar kitty e zsh
 - [x] Configurar o mise (config global das stacks e ativação no zsh)
+- [ ] Migrar os Flatpaks atuais (Bitwarden, ZapZap, DBeaver…) para as versões nativas
 - [ ] Alias `pkg-diff`
