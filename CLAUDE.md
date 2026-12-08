@@ -47,7 +47,7 @@ Responda sempre em português do Brasil.
 - `CLAUDE.md` e `README.md` estão no `.chezmoiignore`. Qualquer outro arquivo de apoio ao repositório (docs, scripts de manutenção) também precisa entrar lá.
 
 ## Estado atual e pendências
-- Hoje o repo versiona: wallpapers (`Pictures/Wallpapers`, `Pictures/Profiles`), Umbriel (`dot_config/umbriel/`, dividido em `src/*.toml`), fastfetch e o `settings.toml` do Noctalia (`noctalia-gui/`).
+- Hoje o repo versiona: wallpapers e imagens usadas pelo Noctalia (`Pictures/Wallpapers`, `Pictures/Profiles`, `Pictures/Stickers` dos widgets da tela de bloqueio), Umbriel (`dot_config/umbriel/`, dividido em `src/*.toml`), fastfetch e o `settings.toml` do Noctalia (`noctalia-gui/`).
 - A paleta gerada `~/.config/umbriel/noctalia.toml` (incluída pelo `config.toml` via `[include.optional]`) está no `.chezmoiignore`.
 - A configuração do Umbriel também é editada direto na home (pela interface ou à mão). Antes de `chezmoi apply`, conferir o `chezmoi diff` e, se a home estiver à frente, usar `chezmoi re-add`.
 - `outputs.toml` é reescrito pelo plugin `umbriel-displays` do Noctalia, mas **fica versionado por decisão minha** (guarda a configuração dos monitores). Exceção ao princípio 1: quando divergir, `chezmoi re-add`. Tem permissão 600 na home, por isso na fonte é `private_outputs.toml`.

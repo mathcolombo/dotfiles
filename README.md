@@ -61,7 +61,8 @@ O `chezmoi init` clona este repositório e o `--apply` coloca as configurações
 ├── dot_zprofile               # shims do mise para apps fora do terminal
 └── Pictures/
     ├── Wallpapers/
-    └── Profiles/
+    ├── Profiles/
+    └── Stickers/              # imagens dos widgets da tela de bloqueio
 ```
 
 ## Uso no dia a dia
