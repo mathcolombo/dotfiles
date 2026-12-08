@@ -878,7 +878,7 @@ umbriel_overview_type_to_launch_enabled = true
 [theme]
 builtin = "Ayu"
 community_palette = "Cyberpunk"
-mode = "dark"
+mode = "auto"
 source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
@@ -898,8 +898,7 @@ wallpaper_scheme = "m3-content"
         "heroiclauncher",
         "fastfetch",
         "snappy-switcher",
-        "whitesur-icons",
-        "starship"
+        "whitesur-icons"
     ]
 
 [wallpaper]
