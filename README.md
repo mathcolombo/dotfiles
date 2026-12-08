@@ -52,7 +52,9 @@ O `chezmoi init` clona este repositório e o `--apply` coloca as configurações
 │   ├── kitty/                 # kitty.conf (o tema vem do Noctalia)
 │   ├── fastfetch/             # config.jsonc + logo.jpg
 │   └── starship.toml          # prompt do zsh
-├── dot_local/state/noctalia/  # link simbólico settings.toml → noctalia-gui/
+├── dot_local/
+│   ├── bin/pkg-diff           # compara pacotes instalados com o packages.yaml
+│   └── state/noctalia/        # link simbólico settings.toml → noctalia-gui/
 ├── noctalia-gui/
 │   └── settings.toml          # o que a interface do Noctalia grava
 ├── dot_zshrc                  # zsh com oh-my-zsh do sistema + starship + mise
@@ -72,7 +74,7 @@ chezmoi apply                                       # aplicar
 chezmoi cd                                          # abrir o repo para commit/push
 ```
 
-Para conferir se a lista de pacotes está atualizada, use `pkg-diff` (planejado). Ele compara o que está instalado com o `packages.yaml`.
+Para conferir se a lista de pacotes está atualizada, rode `pkg-diff`. Ele compara o que está instalado com o `packages.yaml` e mostra o que falta, o que sobra (fora da base do CachyOS) e os Flatpaks fora do modo `--user`. Só lê, nunca instala nem remove.
 
 ## Roadmap
 
@@ -83,4 +85,4 @@ Para conferir se a lista de pacotes está atualizada, use `pkg-diff` (planejado)
 - [x] Versionar kitty e zsh
 - [x] Configurar o mise (config global das stacks e ativação no zsh)
 - [ ] Migrar os Flatpaks atuais (Bitwarden, ZapZap, DBeaver…) para as versões nativas
-- [ ] Alias `pkg-diff`
+- [x] Comando `pkg-diff`
