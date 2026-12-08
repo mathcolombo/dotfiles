@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# pkg-diff: compara os pacotes instalados com o .chezmoidata/packages.yaml.
+#
+# Mostra:
+#   1. o que está na lista e não está instalado;
+#   2. o que foi instalado explicitamente, não está na lista e não veio com o CachyOS;
+#   3. Flatpaks fora da lista ou instalados no modo system.
+#
+# "Veio com o CachyOS" = tudo o que o pacman instalou durante a instalação do sistema,
+# lido do /var/log/pacman.log: os comandos do instalador rodam em sequência, e a
+# instalação termina no primeiro intervalo maior que PKG_DIFF_GAP_MIN minutos (padrão 30).
+# Só lê e compara; nunca instala ou remove nada.
+set -euo pipefail
+
+gap_min="${PKG_DIFF_GAP_MIN:-30}"
+log=/var/log/pacman.log
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+
+# Listas do packages.yaml (via chezmoi, sempre a versão atual da fonte)
+chezmoi data --format=json >"$tmp/data.json"
+jq -r '.packages.repo // [] | .[]'    "$tmp/data.json" | sort -u >"$tmp/repo"
+jq -r '.packages.aur // [] | .[]'     "$tmp/data.json" | sort -u >"$tmp/aur"
+jq -r '.packages.flatpak // [] | .[]' "$tmp/data.json" | sort -u >"$tmp/flatpak"
+sort -u "$tmp/repo" "$tmp/aur" >"$tmp/list"
+
+# Base do CachyOS: pacotes instalados antes do primeiro intervalo longo no log
+awk -v gap="$((gap_min * 60))" '
+  match($0, /^\[([0-9]+)-([0-9]+)-([0-9]+)T([0-9]+):([0-9]+):([0-9]+)/, m) {
+    t = mktime(m[1] " " m[2] " " m[3] " " m[4] " " m[5] " " m[6])
+  }
+  /\[PACMAN\] Running/ { if (last && t - last > gap) exit; last = t }
+  /\[ALPM\] installed / { print $4 }
+' "$log" | sort -u >"$tmp/base"
+
+pacman -Qqe | sort -u >"$tmp/explicit"
+pacman -Qq  | sort -u >"$tmp/installed"
+
+section() { printf '\n\033[1m%s\033[0m\n' "$1"; }
+show() { if [[ -s "$1" ]]; then sed 's/^/  /' "$1"; else echo "  (nada)"; fi; }
+
+section "Na lista, mas não instalados:"
+comm -23 "$tmp/list" "$tmp/installed" >"$tmp/missing"
+show "$tmp/missing"
+
+section "Instalados explicitamente, fora da lista e da base do CachyOS:"
+comm -23 "$tmp/explicit" "$tmp/list" | comm -23 - "$tmp/base" >"$tmp/extra"
+show "$tmp/extra"
+
+if command -v flatpak >/dev/null 2>&1; then
+  flatpak list --user --app --columns=application 2>/dev/null | sort -u >"$tmp/fp_user"
+  flatpak list --system --app --columns=application 2>/dev/null | sort -u >"$tmp/fp_system"
+
+  section "Flatpaks na lista, mas não instalados (--user):"
+  comm -23 "$tmp/flatpak" "$tmp/fp_user" >"$tmp/fp_missing"
+  show "$tmp/fp_missing"
+
+  section "Flatpaks --user fora da lista:"
+  comm -13 "$tmp/flatpak" "$tmp/fp_user" >"$tmp/fp_extra"
+  show "$tmp/fp_extra"
+
+  section "Flatpaks no modo system (a lista usa só --user):"
+  show "$tmp/fp_system"
+fi
+
+echo
+echo "Base do CachyOS: $(wc -l <"$tmp/base") pacotes (log até o 1º intervalo > ${gap_min} min)."
