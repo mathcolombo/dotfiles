@@ -22,7 +22,7 @@ Responda sempre em português do Brasil.
 ### 3. Pacotes
 - Fonte da verdade: `.chezmoidata/packages.yaml`, com as listas `repo`, `aur` e `flatpak`.
 - Só o que eu escolhi instalar, nada que a instalação do CachyOS com KDE já traz.
-- Scripts `run_onchange_` instalam: `paru -S --needed` (repo e AUR) e `flatpak install --user flathub` (Flatpak).
+- Scripts `run_onchange_` instalam: `pacman -S --needed` (repo), `paru -S --needed` (AUR) e `flatpak install --user flathub` (Flatpak).
 - Alias `pkg-diff`: compara `pacman -Qqe` e `flatpak list --user --app` com a lista.
 - A lista inicial sai do que está instalado hoje: você classifica cada app e eu reviso.
 
@@ -58,7 +58,7 @@ Responda sempre em português do Brasil.
 - **zsh:** `.zshrc` próprio, sem `source` do `cachyos-config.zsh` (o pacote `cachyos-zsh-config` continua instalado só porque traz os plugins como dependência). Usa o oh-my-zsh do sistema (`/usr/share/oh-my-zsh`, plugins `git fzf extract`), os plugins zsh dos pacotes (syntax-highlighting, autosuggestions, history-substring-search, pkgfile) e os aliases do CachyOS (`cleanup` virou função). Sem correção automática; histórico de 50.000 linhas salvo inteiro.
 - **Prompt:** starship (`dot_config/starship.toml`), com cores ANSI para seguir a paleta que o Noctalia aplica no kitty. O template `starship` do Noctalia **não** é usado: ele reescreve o `starship.toml`, o que brigaria com o chezmoi. O p10k foi abandonado.
 - **kitty:** `kitty.conf` define a fonte (JetBrainsMono Nerd Font) e precisa manter `include themes/noctalia.conf`; `themes/noctalia.conf` é gerado e fica fora.
-- **fastfetch:** cores em ANSI (seguem o tema). O logo aponta para `~/.config/fastfetch/logo.png`: sem o arquivo, aparece o logo do CachyOS. O template `fastfetch` do Noctalia não funciona com este config (exige JSON sem comentários e reescreveria o arquivo versionado).
+- **fastfetch:** cores em ANSI (seguem o tema). O logo é `~/.config/fastfetch/logo.jpg`, versionado em `dot_config/fastfetch/`; sem o arquivo, aparece o logo do CachyOS. O template `fastfetch` do Noctalia não funciona com este config (exige JSON sem comentários e reescreveria o arquivo versionado).
 - **Scripts:** `run_onchange_before_10-install-packages.sh.tmpl` instala as listas do `packages.yaml` (repo com `pacman --noconfirm`; AUR com `paru` sem `--noconfirm`, para revisar PKGBUILDs; Flatpak `--user`). Roda de novo quando alguma lista muda; nunca remove pacotes. `run_onchange_after_20-mise-install.sh.tmpl` roda `mise install` quando o `config.toml` do mise muda (hash no comentário). Provedores virtuais que o `--noconfirm` escolheria errado vão explícitos na lista (ex.: `virtualbox-host-dkms`).
 - Ainda não existem: o alias `pkg-diff`. Os Flatpaks instalados hoje (modo system) ainda não foram trocados pelos nativos.
 

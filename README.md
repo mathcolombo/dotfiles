@@ -50,7 +50,7 @@ O `chezmoi init` clona este repositório e o `--apply` coloca as configurações
 │   ├── umbriel/               # config.toml + src/*.toml
 │   ├── mise/                  # versões globais das stacks (config.toml)
 │   ├── kitty/                 # kitty.conf (o tema vem do Noctalia)
-│   ├── fastfetch/             # config.jsonc (+ logo.png opcional)
+│   ├── fastfetch/             # config.jsonc + logo.jpg
 │   └── starship.toml          # prompt do zsh
 ├── dot_local/state/noctalia/  # link simbólico settings.toml → noctalia-gui/
 ├── noctalia-gui/
