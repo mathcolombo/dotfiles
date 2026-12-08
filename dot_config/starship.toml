@@ -1,12 +1,23 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# Cores com os nomes ANSI (blue, green, bright-black...): o kitty recebe essa
-# paleta do Noctalia, então o prompt acompanha o tema sem template próprio.
+# Estilo powerline: blocos com fundo colorido ligados por setas (Nerd Font).
+# Claro e escuro alternados para dar contraste: blocos black (cor 0, escura)
+# intercalados com blocos purple (lilás claro). Cores com os nomes ANSI: o
+# kitty recebe essa paleta do Noctalia, então o prompt acompanha o tema sem
+# template próprio. O starship chama o magenta ANSI de "purple".
+# Nos blocos claros o texto é black; nos escuros, uma cor clara do tema
+# (yellow e green, que no Noctalia costumam ser rosa e orquídea).
+#
+# Esquerda: OS (black) → pasta (purple, em destaque) → git (black).
+# Direita: duração (yellow) → stacks (black) → hora (purple).
+#   A pasta fecha o próprio bloco: fora de um repo, com seta para o fundo do
+#   terminal (format); dentro de um repo, com seta para o git (repo_root_format).
+#   Cada módulo da direita abre com a própria seta, então qualquer um pode faltar.
 
 add_newline = true
 
 format = """
-[╭─](bright-black)$os$directory$git_branch$git_state$git_status\
+[╭─](bright-black)$os$directory($git_branch$git_state$git_status[](fg:black))\
 $fill\
 $cmd_duration$dotnet$java$nodejs$python$time
 [╰─](bright-black)$character"""
@@ -16,58 +27,57 @@ symbol = ' '
 
 [os]
 disabled = false
-style = 'bold blue'
-format = '[$symbol]($style) '
+format = '[ $symbol](fg:yellow bg:black)[](fg:black bg:purple)'
 
 [os.symbols]
-Arch = ' '
-CachyOS = ' '
+Arch = ' '
+CachyOS = ' '
 
 [directory]
-style = 'bold cyan'
 truncation_length = 4
 truncate_to_repo = true
 read_only = ' 󰌾'
+style = 'bold fg:black bg:purple'
+before_repo_root_style = 'fg:black bg:purple'
+repo_root_style = 'bold fg:black bg:purple'
+read_only_style = 'bold fg:black bg:purple'
+format = '[ $path]($style)[$read_only]($read_only_style)[ ]($style)[](fg:purple)'
+repo_root_format = '[ $before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style)[ ]($style)[](fg:purple bg:black)'
 
 [git_branch]
-symbol = ' '
-style = 'bold magenta'
-format = '[$symbol$branch]($style) '
+symbol = ' '
+format = '[ $symbol$branch ](fg:green bg:black)'
+
+[git_state]
+format = '[\($state( $progress_current/$progress_total)\) ](bold fg:green bg:black)'
 
 [git_status]
-style = 'red'
-format = '([$all_status$ahead_behind]($style) )'
+format = '([$all_status$ahead_behind ](bold fg:green bg:black))'
 
 [cmd_duration]
 min_time = 3000
-style = 'yellow'
-format = '[ $duration]($style) '
+format = '[](fg:yellow)[  $duration ](fg:black bg:yellow)'
 
 [dotnet]
-symbol = ' '
-style = 'blue'
-format = '[$symbol$version]($style) '
+symbol = ' '
+format = '[](fg:black)[ $symbol$version ](fg:purple bg:black)'
 
 [java]
-symbol = ' '
-style = 'red'
-format = '[$symbol$version]($style) '
+symbol = ' '
+format = '[](fg:black)[ $symbol$version ](fg:purple bg:black)'
 
 [nodejs]
-symbol = ' '
-style = 'green'
-format = '[$symbol$version]($style) '
+symbol = ' '
+format = '[](fg:black)[ $symbol$version ](fg:purple bg:black)'
 
 [python]
-symbol = ' '
-style = 'yellow'
-format = '[$symbol$version( \($virtualenv\))]($style) '
+symbol = ' '
+format = '[](fg:black)[ $symbol$version( \($virtualenv\)) ](fg:purple bg:black)'
 
 [time]
 disabled = false
 time_format = '%H:%M:%S'
-style = 'bright-black'
-format = '[ $time]($style)'
+format = '[](fg:purple)[  $time ](fg:black bg:purple)'
 
 [character]
 success_symbol = '[❯](bold green)'
