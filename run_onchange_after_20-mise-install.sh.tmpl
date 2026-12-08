@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Instala as versões das stacks declaradas em ~/.config/mise/config.toml.
+# Roda de novo quando essa config muda (hash abaixo).
+# config.toml: {{ include "dot_config/mise/config.toml" | sha256sum }}
+set -euo pipefail
+
+if ! command -v mise >/dev/null 2>&1; then
+  echo ":: chezmoi: mise não encontrado, pulando 'mise install'" >&2
+  exit 0
+fi
+
+echo ":: chezmoi: mise install"
+cd "$HOME"
+mise install

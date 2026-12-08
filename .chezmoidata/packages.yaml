@@ -39,6 +39,7 @@ packages:
     - dbeaver
     - gnome-boxes                 # VMs do dia a dia
     - virtualbox                  # VMs com configuração mais complexa
+    - virtualbox-host-dkms        # escolhe o provedor do módulo (o padrão não serve para o kernel do CachyOS)
 
     # Apps
     - claude-desktop

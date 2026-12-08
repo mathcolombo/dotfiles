@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Instala os pacotes de .chezmoidata/packages.yaml.
+# run_onchange_: o chezmoi roda de novo sempre que este arquivo renderizado muda,
+# ou seja, quando alguma lista do packages.yaml muda. Não remove nada (para isso: pkg-diff).
+set -euo pipefail
+
+repo=(
+{{- range .packages.repo | default list }}
+  {{ . | quote }}
+{{- end }}
+)
+
+aur=(
+{{- range .packages.aur | default list }}
+  {{ . | quote }}
+{{- end }}
+)
+
+flatpak=(
+{{- range .packages.flatpak | default list }}
+  {{ . | quote }}
+{{- end }}
+)
+
+echo ":: chezmoi: instalando pacotes"
+
+# Repositórios oficiais (pacman)
+if (( ${#repo[@]} )); then
+  sudo pacman -S --needed --noconfirm "${repo[@]}"
+fi
+
+# AUR (paru). Sem --noconfirm: o paru mostra os PKGBUILDs para revisão.
+if (( ${#aur[@]} )); then
+  command -v paru >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm paru
+  paru -S --needed --aur "${aur[@]}"
+fi
+
+# Flatpak (Flathub, modo --user)
+if (( ${#flatpak[@]} )); then
+  flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+  flatpak install --user --noninteractive flathub "${flatpak[@]}"
+fi
+
+echo ":: chezmoi: pacotes ok"
